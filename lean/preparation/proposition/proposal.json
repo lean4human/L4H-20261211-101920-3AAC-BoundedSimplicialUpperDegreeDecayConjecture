@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Start with a single vertex at generation zero. At each synchronous step retain all existing nonempty faces. For every old simplex of dimension less than $m$, give it a fresh vertex of its own",
+      "id": "positive-cap-and-labels",
+      "lean_fragment": "∀ (m : ℕ), 1 ≤ m →\n  ∀ (V : Type) [DecidableEq V] (root : V) (fresh : ℕ → Finset V → V),\n    Function.Injective (Function.uncurry fresh) →\n    (∀ s σ, fresh s σ ≠ root) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Start with a single vertex at generation zero. At each synchronous step retain all existing nonempty faces. For every old simplex of dimension less than $m$, give it a fresh vertex of its own and adjoin that vertex to each subset of the simplex, including the empty subset. Each such union is a face of the next generation. The fresh labels are distinct across steps and parent faces, and distinct from the initial vertex.",
+      "id": "synchronous-growth",
+      "lean_fragment": "let C : ℕ → Finset (Finset V) :=\n      Nat.rec ({ {root} } : Finset (Finset V)) (fun s old =>\n        old ∪ (old.filter (fun σ => σ.card ≤ m)).biUnion\n          (fun σ => σ.powerset.image (fun β => insert (fresh (s + 1) σ) β)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each nonnegative integer $k$, let $D_m(k,n)$ count the $(m-1)$-simplices of upper degree exactly $k$ in $C_m(n)$, and let $N_{m-1}(n)$ count all $(m-1)$-simplices in that complex. The upper degree of a simplex of dimension $m-1$ is the number of $m$-simplices that contain it.",
+      "id": "counted-faces-and-upper-degree",
+      "lean_fragment": "let topDegreeFaces (n : ℕ) := (C n).filter (fun σ => σ.card = m)\n    let upperDegree (n : ℕ) (σ : Finset V) :=\n      ((C n).filter (fun τ => σ ⊆ τ ∧ τ.card = σ.card + 1)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$p_m(k,n)=\\frac{D_m(k,n)}{N_{m-1}(n)}.$$",
+      "id": "point-mass-and-empty-generation",
+      "lean_fragment": "let mass (k n : ℕ) : ℝ :=\n      (Nat.cast (((topDegreeFaces n).filter (fun σ => upperDegree n σ = k)).card) : ℝ) /\n        (Nat.cast ((topDegreeFaces n).card) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $0\\le i,j<m$ the face-count matrix of the recurrence on dimensions zero through $m-1$ has entries\n$$B_m(i,j)=\\delta_{ij}+\\binom{j+1}{i},$$",
+      "id": "face-count-matrix",
+      "lean_fragment": "let growth : Matrix (Fin m) (Fin m) ℝ := fun i j =>\n      (if i = j then 1 else 0) + (Nat.cast (Nat.choose (j.val + 1) i.val) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number $g_+(m)>1$ is the largest real eigenvalue of $B_m$.",
+      "id": "largest-real-growth-eigenvalue",
+      "lean_fragment": "∃ g : ℝ, 1 < g ∧\n      IsGreatest {x : ℝ | Polynomial.eval x growth.charpoly = 0} g",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the conjecture that for every such $m$ the limit $p_m(k)=\\lim_{n\\to\\infty}p_m(k,n)$ exists for each fixed $k\\ge0$",
+      "id": "generation-limit-at-fixed-degree",
+      "lean_fragment": "∃ p : ℕ → ℝ,\n        (∀ k : ℕ, Filter.Tendsto (fun n : ℕ => mass k n) Filter.atTop (nhds (p k)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that there is a finite real constant $A_m>0$ such that\n$$\\lim_{k\\to\\infty}p_m(k)\\,[g_+(m)]^k=A_m,$$",
+      "id": "positive-exponential-tail-amplitude",
+      "lean_fragment": "∃ A : ℝ, 0 < A ∧\n          Filter.Tendsto (fun k : ℕ => p k * g ^ k) Filter.atTop (nhds A)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d1a363f99c5cd66108624e4b9ff5ff579913db95",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement specifies capped growth, defines the normalized upper-degree counts and the face-count growth factor, and states the generation limit before the exponential tail limit.",
+      "credit": "S. N. Dorogovtsev and P. L. Krapivsky proposed the general exponential decay law in the first arXiv version of Deterministic simplicial complexes and analyzed dimension caps one, two and three.",
+      "motivation": "The conjecture links the rate at which faces are created to the frequency of large upper degrees among faces one dimension below the cap.",
+      "statement": "For every positive integer $m$, let $C_m(n)$ be the generation-$n$ complex of the dimension-capped deterministic model $\\mathrm{DSC}(m)$ defined below. For each nonnegative integer $k$, let $D_m(k,n)$ count the $(m-1)$-simplices of upper degree exactly $k$ in $C_m(n)$, and let $N_{m-1}(n)$ count all $(m-1)$-simplices in that complex. The upper degree of a simplex of dimension $m-1$ is the number of $m$-simplices that contain it. Set\n$$p_m(k,n)=\\frac{D_m(k,n)}{N_{m-1}(n)}.$$\n\nProve the conjecture that for every such $m$ the limit $p_m(k)=\\lim_{n\\to\\infty}p_m(k,n)$ exists for each fixed $k\\ge0$, and that there is a finite real constant $A_m>0$ such that\n$$\\lim_{k\\to\\infty}p_m(k)\\,[g_+(m)]^k=A_m,$$\nwhere $g_+(m)$ is the leading eigenvalue of the face-count matrix below. The order of limits is first generation at fixed upper degree, then upper degree in the limiting distribution.",
+      "title": "Dorogovtsev and Krapivsky’s upper-degree decay conjecture for dimension-capped simplicial complexes"
+    },
+    "zh": {
+      "contribution": "Lean 陈述明确给出受限增长过程、上度的归一化计数和面数递推的增长因子，先对固定上度取代数极限，再陈述极限分布的指数衰减。",
+      "credit": "S. N. Dorogovtsev 与 P. L. Krapivsky 在《确定性单纯复形》的首版预印本中提出一般的指数衰减猜想，并分析了维数上限为一、二和三的情形。",
+      "motivation": "这个猜想把单形数量的增长率与比维数上限低一维的单形中较大上度出现的频率联系起来。",
+      "statement": "对每个正整数 $m$，设 $C_m(n)$ 是下文定义的维数受限确定性模型 $\\mathrm{DSC}(m)$ 的第 $n$ 代复形。对每个非负整数 $k$，设 $D_m(k,n)$ 为 $C_m(n)$ 中上度恰为 $k$ 的 $(m-1)$ 维单形数，$N_{m-1}(n)$ 为其中所有 $(m-1)$ 维单形的总数。一个 $(m-1)$ 维单形的上度是含有它的 $m$ 维单形数。记\n$$p_m(k,n)=\\frac{D_m(k,n)}{N_{m-1}(n)}.$$\n\n这一猜想断言，对每个这样的 $m$ 和每个固定的 $k\\ge0$，极限 $p_m(k)=\\lim_{n\\to\\infty}p_m(k,n)$ 存在，且存在实数常量 $A_m>0$，使得\n$$\\lim_{k\\to\\infty}p_m(k)\\,[g_+(m)]^k=A_m,$$\n其中 $g_+(m)$ 是下文单形计数矩阵的主特征值。先固定上度取代数极限，再在极限分布中令上度趋于无穷。求证上述断言。",
+      "title": "Dorogovtsev 与 Krapivsky 关于维数受限单纯复形上度衰减的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-101920-3AAC-BoundedSimplicialUpperDegreeDecayConjecture",
+  "review_scope": {
+    "boundary_cases": "Degree zero and cap one are included. Before a face of the counted dimension appears, real division by zero gives the specified zero frequency. A face of that dimension appears after finitely many steps and then persists.",
+    "correspondence": {
+      "conclusion": "One dimension below the cap, the frequency at each fixed degree converges with generation. In the resulting distribution, multiplying the point mass by the growth factor to the degree power has a strictly positive finite real limit.",
+      "correspondence": "The finite set recursion realizes constrained growth, the cardinalities give the two counts, and the largest real root of the count matrix characteristic polynomial gives the growth factor. The two successive limits in Lean have separate natural-number indices.",
+      "definitions": "The single-vertex seed and constrained generation rule define the finite face family. Upper degree counts containing faces of the next dimension. The point mass is the count at one exact degree divided by the count of all faces of the same dimension.",
+      "hypotheses": "The cap is a positive integer. Vertex labels are fresh for every step and parent face and avoid the seed. These label conditions implement the same unlabeled process for each choice of labels.",
+      "reviewer": "site-review-Qe4juGTQh9yM4UUmPiyAvSu550jPUBLXSz-HGUhNa9A",
+      "scope": "The statement covers every positive cap and the point masses one dimension below it. It uses a positive amplitude for the exponential decay described in the paper, as illustrated by the nonunit amplitude printed for cap three.",
+      "source_statement": "The conjecture is the paragraph immediately after Equation One Hundred Six in Section Three, subsection B, on page eleven of the first arXiv version."
+    },
+    "dependencies": "Section Three, subsection A defines capped growth and gives the count recurrence and growth factor. Equation Fifty-Nine defines the normalization. The Lean target uses Mathlib definitions and includes the growth-factor and limit existence obligations.",
+    "domains": "The cap, generation and upper degree are integers with the cap positive and the other two nonnegative. The frequencies, eigenvalue and limiting amplitude are real. Matrix indices range over dimensions strictly below the cap.",
+    "nonvacuity": "A countably infinite vertex type supplies injective labels avoiding the seed, for example by encoding the generation and the finite vertex set as a natural number and reserving zero for the seed.",
+    "preparer": "site-publication-d1a363f99c5cd66108624e4b9ff5ff579913db95",
+    "reviewer": "site-review-Qe4juGTQh9yM4UUmPiyAvSu550jPUBLXSz-HGUhNa9A",
+    "source_sha256": "1b65af46fa6fb1dbcd9cdaa0337f1cd108a2f7321bb1253f887526db9571cb6a",
+    "target_digest": "ce80f2c50146b52c68c574d74da87b89d499d454dd9cd344b1135f2f24fd2999"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. N. Dorogovtsev",
+      "P. L. Krapivsky"
+    ],
+    "locator": "Section Three, subsection B, paragraph immediately after Equation One Hundred Six, page eleven.",
+    "path": "README.md",
+    "prior_credit": "Dorogovtsev and Krapivsky proposed the general decay law and analyzed the cases of dimension caps one, two and three in the same subsection.",
+    "revision": "d1a363f99c5cd66108624e4b9ff5ff579913db95",
+    "sha256": "1b65af46fa6fb1dbcd9cdaa0337f1cd108a2f7321bb1253f887526db9571cb6a"
+  },
+  "source_digest": "1b65af46fa6fb1dbcd9cdaa0337f1cd108a2f7321bb1253f887526db9571cb6a",
+  "sources": {
+    "README.md": {
+      "sha256": "1b65af46fa6fb1dbcd9cdaa0337f1cd108a2f7321bb1253f887526db9571cb6a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ), 1 ≤ m →\n  ∀ (V : Type) [DecidableEq V] (root : V) (fresh : ℕ → Finset V → V),\n    Function.Injective (Function.uncurry fresh) →\n    (∀ s σ, fresh s σ ≠ root) →\n    let C : ℕ → Finset (Finset V) :=\n      Nat.rec ({ {root} } : Finset (Finset V)) (fun s old =>\n        old ∪ (old.filter (fun σ => σ.card ≤ m)).biUnion\n          (fun σ => σ.powerset.image (fun β => insert (fresh (s + 1) σ) β)))\n    let topDegreeFaces (n : ℕ) := (C n).filter (fun σ => σ.card = m)\n    let upperDegree (n : ℕ) (σ : Finset V) :=\n      ((C n).filter (fun τ => σ ⊆ τ ∧ τ.card = σ.card + 1)).card\n    let mass (k n : ℕ) : ℝ :=\n      (Nat.cast (((topDegreeFaces n).filter (fun σ => upperDegree n σ = k)).card) : ℝ) /\n        (Nat.cast ((topDegreeFaces n).card) : ℝ)\n    let growth : Matrix (Fin m) (Fin m) ℝ := fun i j =>\n      (if i = j then 1 else 0) + (Nat.cast (Nat.choose (j.val + 1) i.val) : ℝ)\n    ∃ g : ℝ, 1 < g ∧\n      IsGreatest {x : ℝ | Polynomial.eval x growth.charpoly = 0} g ∧\n      ∃ p : ℕ → ℝ,\n        (∀ k : ℕ, Filter.Tendsto (fun n : ℕ => mass k n) Filter.atTop (nhds (p k))) ∧\n        ∃ A : ℝ, 0 < A ∧\n          Filter.Tendsto (fun k : ℕ => p k * g ^ k) Filter.atTop (nhds A)\n",
+    "state": "preparing",
+    "target_digest": "ce80f2c50146b52c68c574d74da87b89d499d454dd9cd344b1135f2f24fd2999"
+  },
+  "target_id": "proposition"
+}

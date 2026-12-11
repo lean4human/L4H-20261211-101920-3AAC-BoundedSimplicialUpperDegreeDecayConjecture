@@ -24,6 +24,30 @@
           "value": "这个猜想将单形数量的增长率与次于维数上限一维的平稳上度分布联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree zero and cap one are included. Before a face of the counted dimension appears, real division by zero gives the specified zero frequency. A face of that dimension appears after finitely many steps and then persists.",
+        "correspondence": {
+          "conclusion": "One dimension below the cap, the frequency at each fixed degree converges with generation. In the resulting distribution, multiplying the point mass by the growth factor to the degree power has a strictly positive finite real limit.",
+          "correspondence": "The finite set recursion realizes constrained growth, the cardinalities give the two counts, and the largest real root of the count matrix characteristic polynomial gives the growth factor. The two successive limits in Lean have separate natural-number indices.",
+          "definitions": "The single-vertex seed and constrained generation rule define the finite face family. Upper degree counts containing faces of the next dimension. The point mass is the count at one exact degree divided by the count of all faces of the same dimension.",
+          "hypotheses": "The cap is a positive integer. Vertex labels are fresh for every step and parent face and avoid the seed. These label conditions implement the same unlabeled process for each choice of labels.",
+          "reviewer": "site-review-Qe4juGTQh9yM4UUmPiyAvSu550jPUBLXSz-HGUhNa9A",
+          "scope": "The statement covers every positive cap and the point masses one dimension below it. It uses a positive amplitude for the exponential decay described in the paper, as illustrated by the nonunit amplitude printed for cap three.",
+          "source_statement": "The conjecture is the paragraph immediately after Equation One Hundred Six in Section Three, subsection B, on page eleven of the first arXiv version."
+        },
+        "dependencies": "Section Three, subsection A defines capped growth and gives the count recurrence and growth factor. Equation Fifty-Nine defines the normalization. The Lean target uses Mathlib definitions and includes the growth-factor and limit existence obligations.",
+        "domains": "The cap, generation and upper degree are integers with the cap positive and the other two nonnegative. The frequencies, eigenvalue and limiting amplitude are real. Matrix indices range over dimensions strictly below the cap.",
+        "evidence": {
+          "audit_sha256": "28d46c198e074aca5e98110f5e864979bfc7ada42db6901e6858d7b5605c1781",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d6c0abd0d0c82e8046d9080a4ef8460dfeba3a04d6f4044974dbd84f3bca056d"
+        },
+        "nonvacuity": "A countably infinite vertex type supplies injective labels avoiding the seed, for example by encoding the generation and the finite vertex set as a natural number and reserving zero for the seed.",
+        "preparer": "site-publication-d1a363f99c5cd66108624e4b9ff5ff579913db95",
+        "reviewer": "site-review-Qe4juGTQh9yM4UUmPiyAvSu550jPUBLXSz-HGUhNa9A",
+        "source_sha256": "1b65af46fa6fb1dbcd9cdaa0337f1cd108a2f7321bb1253f887526db9571cb6a",
+        "target_digest": "ce80f2c50146b52c68c574d74da87b89d499d454dd9cd344b1135f2f24fd2999"
+      },
       "source": {
         "authors": [
           "S. N. Dorogovtsev",
@@ -35,7 +59,7 @@
         "revision": "d1a363f99c5cd66108624e4b9ff5ff579913db95",
         "sha256": "1b65af46fa6fb1dbcd9cdaa0337f1cd108a2f7321bb1253f887526db9571cb6a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ce80f2c50146b52c68c574d74da87b89d499d454dd9cd344b1135f2f24fd2999"
     }
   }
