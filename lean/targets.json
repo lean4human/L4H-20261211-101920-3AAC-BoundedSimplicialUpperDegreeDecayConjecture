@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-101920-3AAC-BoundedSimplicialUpperDegreeDecayConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $m$, let $C_m(n)$ be the generation-$n$ complex of the dimension-capped deterministic model $\\mathrm{DSC}(m)$ defined below. For each nonnegative integer $k$, let $D_m(k,n)$ count the $(m-1)$-simplices of upper degree exactly $k$ in $C_m(n)$, and let $N_{m-1}(n)$ count all $(m-1)$-simplices in that complex. The upper degree of a simplex of dimension $m-1$ is the number of $m$-simplices that contain it. Set\n$$p_m(k,n)=\\frac{D_m(k,n)}{N_{m-1}(n)}.$$\n\nProve the conjecture that for every such $m$ the limit $p_m(k)=\\lim_{n\\to\\infty}p_m(k,n)$ exists for each fixed $k\\ge0$, and that there is a finite real constant $A_m>0$ such that\n$$\\lim_{k\\to\\infty}p_m(k)\\,[g_+(m)]^k=A_m,$$\nwhere $g_+(m)$ is the leading eigenvalue of the face-count matrix below. The order of limits is first generation at fixed upper degree, then upper degree in the limiting distribution.",
+          "title": "Dorogovtsev and Krapivsky’s upper-degree decay conjecture for dimension-capped simplicial complexes",
+          "value": "The conjecture connects the growth rate of the numbers of faces to the stationary upper-degree distribution one dimension below the cap."
+        },
+        "zh": {
+          "statement": "对每个正整数 $m$，设 $C_m(n)$ 是下文定义的维数受限确定性模型 $\\mathrm{DSC}(m)$ 的第 $n$ 代复形。对每个非负整数 $k$，设 $D_m(k,n)$ 为 $C_m(n)$ 中上度恰为 $k$ 的 $(m-1)$ 维单形数，$N_{m-1}(n)$ 为其中所有 $(m-1)$ 维单形的总数。一个 $(m-1)$ 维单形的上度是含有它的 $m$ 维单形数。记\n$$p_m(k,n)=\\frac{D_m(k,n)}{N_{m-1}(n)}.$$\n\n这一猜想断言，对每个这样的 $m$ 和每个固定的 $k\\ge0$，极限 $p_m(k)=\\lim_{n\\to\\infty}p_m(k,n)$ 存在，且存在实数常量 $A_m>0$，使得\n$$\\lim_{k\\to\\infty}p_m(k)\\,[g_+(m)]^k=A_m,$$\n其中 $g_+(m)$ 是下文单形计数矩阵的主特征值。先固定上度取代数极限，再在极限分布中令上度趋于无穷。求证上述断言。",
+          "title": "Dorogovtsev 与 Krapivsky 关于维数受限单纯复形上度衰减的猜想",
+          "value": "这个猜想将单形数量的增长率与次于维数上限一维的平稳上度分布联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. N. Dorogovtsev",
+          "P. L. Krapivsky"
+        ],
+        "locator": "Section Three, subsection B, paragraph immediately after Equation One Hundred Six, page eleven.",
+        "path": "README.md",
+        "prior_credit": "Dorogovtsev and Krapivsky proposed the general decay law and analyzed the cases of dimension caps one, two and three in the same subsection.",
+        "revision": "d1a363f99c5cd66108624e4b9ff5ff579913db95",
+        "sha256": "1b65af46fa6fb1dbcd9cdaa0337f1cd108a2f7321bb1253f887526db9571cb6a"
+      },
+      "state": "preparing",
+      "target_digest": "ce80f2c50146b52c68c574d74da87b89d499d454dd9cd344b1135f2f24fd2999"
+    }
+  }
 }
