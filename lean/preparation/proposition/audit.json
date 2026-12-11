@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Cap one is allowed. The source restricts the family to positive caps.",
+      "clause": "positive-cap-and-labels",
+      "conclusion": "Each admissible labeling is covered by the same assertion on upper-degree frequencies.",
+      "definitions": "A label assignment takes a step number and a finite parent face and returns a vertex label.",
+      "dependencies": "Decidable equality supports finite face construction. The two freshness conditions implement the distinct new vertices of the source.",
+      "hypotheses": "Injectivity on step and parent pairs and avoidance of the root ensure freshness during recursion.",
+      "nonvacuity": "Use natural numbers for vertices, reserve zero for the root and encode each step and finite parent in a positive label.",
+      "quantifiers": "The statement ranges over all positive caps and all admissible root and fresh-label assignments.",
+      "scope_and_credit": "Dorogovtsev and Krapivsky introduce the positive-cap family in Section Three, subsection A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset produces a singleton. A face at the cap persists and is outside the parent filter.",
+      "clause": "synchronous-growth",
+      "conclusion": "The next generation retains old faces and inserts the assigned vertex in each subset of every eligible parent.",
+      "definitions": "For a nonempty face, cardinality at most the cap is equivalent to dimension strictly below the cap.",
+      "dependencies": "Section Three, subsection A adds the cap to the seed and face-closure construction of Section Two, subsection A.",
+      "hypotheses": "The seed and each insertion produce a nonempty face. Freshness prevents overlap with earlier vertices.",
+      "nonvacuity": "At the first step the seed produces a new singleton and the edge to the seed for every positive cap.",
+      "quantifiers": "Every generation uses the previous generation’s face family and every eligible old parent participates.",
+      "scope_and_credit": "This is the dimension-capped model of Dorogovtsev and Krapivsky used in the conjecture on page eleven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With cap one, the counted faces are vertices and the upper degree counts edges. With no upper coface, the degree is zero.",
+      "clause": "counted-faces-and-upper-degree",
+      "conclusion": "The upper degree of a counted face is the number of dimension-cap faces that contain it.",
+      "definitions": "Cardinality equal to the cap selects the counted faces. Containment and cardinality one larger select their upper cofaces.",
+      "dependencies": "The paper defines upper degree on page two. Equation Fifty-Nine normalizes counts based on that degree.",
+      "hypotheses": "Both the counted faces and their cofaces belong to the same generation of the capped complex.",
+      "nonvacuity": "Generation zero contains a vertex of upper degree zero, and it contributes to the cap-one count.",
+      "quantifiers": "Counts apply at each natural generation and degree for faces one dimension below the cap.",
+      "scope_and_credit": "Individual face membership preserves multiplicities in the upper-degree frequency from the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The README sets the mass to zero before counted faces appear. A face of that dimension eventually appears and persists.",
+      "clause": "point-mass-and-empty-generation",
+      "conclusion": "Every face with the specified degree contributes once to the numerator, retaining the multiplicity of that degree.",
+      "definitions": "Real division of the filtered cardinality by the cardinality before filtering gives the point frequency.",
+      "dependencies": "Equation Fifty-Nine supplies the normalization. Mathlib real division supplies the chosen zero convention.",
+      "hypotheses": "The same cap and generation determine both counts. Lean real division is defined even at a zero denominator.",
+      "nonvacuity": "Repeatedly extending an eligible largest face gives a counted face by generation cap minus one.",
+      "quantifiers": "For every natural degree and generation, the numerator filters the counted face family by that exact degree.",
+      "scope_and_credit": "The early-generation convention in the frozen manuscript leaves the authors’ proposed generation limit unchanged.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The binomial vanishes if the row dimension exceeds the parent’s vertex count. At cap one the sole entry is two.",
+      "clause": "face-count-matrix",
+      "conclusion": "The identity term plus the binomial term is the square matrix governing the below-cap counts in Equation Seventy-Two.",
+      "definitions": "The row is output dimension and the column is parent dimension. The binomial chooses the old vertices of a new face.",
+      "dependencies": "Equation Seventy-Two fixes the entries. Mathlib natural binomial coefficients count the appropriate old subsets.",
+      "hypotheses": "Only parents below the cap contribute newborn faces. Persistence contributes the diagonal identity matrix.",
+      "nonvacuity": "Cap positivity gives a nonempty matrix, whose cap-one entry agrees with vertex doubling in Equation Seventy-Five.",
+      "quantifiers": "Both indices range over the dimensions from zero through one below the chosen positive cap.",
+      "scope_and_credit": "This matrix is the one used by Dorogovtsev and Krapivsky to define the growth factor for constrained face counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At cap one the sole eigenvalue is two and satisfies the strict growth and greatest-root requirements.",
+      "clause": "largest-real-growth-eigenvalue",
+      "conclusion": "Existence, maximality and strict growth are part of the proposition before the distribution witnesses are introduced.",
+      "definitions": "The real roots are the real eigenvalues. Greatest requires root membership as well as maximality among real roots.",
+      "dependencies": "Equation Seventy-Three identifies the largest eigenvalue. Equation Seventy-Two fixes the matrix entries.",
+      "hypotheses": "The growth factor must exceed one and the matrix uses the indices strictly below the positive cap.",
+      "nonvacuity": "The source gives vertex doubling at cap one, and its count matrix has a corresponding real eigenvalue.",
+      "quantifiers": "For each admissible cap and labeling the conclusion quantifies over the greatest real root of the count matrix characteristic polynomial.",
+      "scope_and_credit": "The eigenvalue is the face-count growth rate in the constrained model studied by Dorogovtsev and Krapivsky.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is included, and any finite initial segment with empty denominator is immaterial.",
+      "clause": "generation-limit-at-fixed-degree",
+      "conclusion": "Lean uses the natural generation filter at infinity and the real neighborhood of the proposed stationary point mass.",
+      "definitions": "The limit of the normalized finite-generation frequency defines the stationary point mass at that degree.",
+      "dependencies": "The generation limit uses exact-degree counts and the normalization from Equation Fifty-Nine.",
+      "hypotheses": "Only the generation index varies in this first limit. The cap and upper degree are fixed.",
+      "nonvacuity": "The cap-three computation at Equation One Hundred Six illustrates the generation limit preceding the tail assertion.",
+      "quantifiers": "For each model the conclusion gives a real-valued function on all natural degrees and generation convergence at every fixed degree.",
+      "scope_and_credit": "The authors’ conjecture after Equation One Hundred Six refers to the stationary upper-degree frequencies.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Strict positivity excludes a vanishing rescaled tail. The limit ranges over all natural degrees.",
+      "clause": "positive-exponential-tail-amplitude",
+      "conclusion": "The rescaled stationary point masses converge to a finite real limit strictly greater than zero.",
+      "definitions": "Multiplication by the positive degree power of the growth factor gives equivalence to the amplitude times its reciprocal power.",
+      "dependencies": "The growth factor comes from the face-count recurrence, and rescaling uses the point mass after the generation limit.",
+      "hypotheses": "The growth factor exceeds one and the frequency function already satisfies the fixed-degree generation limits.",
+      "nonvacuity": "Equation One Hundred Six exhibits cap-three decay with a positive coefficient approximately three point two seven one.",
+      "quantifiers": "The cap is fixed and a single finite positive real amplitude is chosen as degree tends to infinity.",
+      "scope_and_credit": "Dorogovtsev and Krapivsky propose the general decay. Their preceding example supports reading it with an unspecified amplitude.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d6c0abd0d0c82e8046d9080a4ef8460dfeba3a04d6f4044974dbd84f3bca056d",
+  "repository": "lean4human/L4H-20261211-101920-3AAC-BoundedSimplicialUpperDegreeDecayConjecture",
+  "reviewer_operation": "site-review-Qe4juGTQh9yM4UUmPiyAvSu550jPUBLXSz-HGUhNa9A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first arXiv version defines fresh-vertex growth and upper degree, normalizes by the number of faces of the same dimension, restricts growth to parent faces below a positive cap, and specifies the count matrix and its leading eigenvalue. The paragraph after Equation One Hundred Six proposes the stationary upper-degree decay one dimension below that cap. The cap-three example supplies the order of limits and a nonunit positive amplitude. The frozen proposition covers all positive caps and includes the growth factor, fixed-degree limits, and positive finite tail amplitude.",
+  "source_digest": "1b65af46fa6fb1dbcd9cdaa0337f1cd108a2f7321bb1253f887526db9571cb6a",
+  "target_id": "proposition"
+}
